@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Details</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>{{ course.name }}</h2>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course.description }}</p>
+                <h4 class="mt-4">Lessons</h4>
+                {% if course.lesson_set.all %}
+                    <ul class="list-group">
+                        {% for lesson in course.lesson_set.all %}
+                            <li class="list-group-item">
+                                <strong>Lesson {{ lesson.order }}:</strong> {{ lesson.title }}
+                                <p class="mb-0 text-muted">{{ lesson.content }}</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No lessons available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
